@@ -1,0 +1,9 @@
+{
+  "status": "invalid",
+  "code": "duplicate_slot",
+  "file": "assemblies.csv",
+  "records": [
+    2,
+    11
+  ]
+}

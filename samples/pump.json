@@ -1,0 +1,227 @@
+{
+  "schema": "equipment.export/1",
+  "recipes": [
+    {
+      "revision": "PUMP-A",
+      "components": [
+        {
+          "position": "inlet",
+          "component": "GLAND-A",
+          "per_parent": 1
+        },
+        {
+          "position": "outlet",
+          "component": "GLAND-A",
+          "per_parent": 1
+        }
+      ]
+    },
+    {
+      "revision": "PUMP-B",
+      "components": [
+        {
+          "position": "inlet",
+          "component": "GLAND-A",
+          "per_parent": 1
+        },
+        {
+          "position": "outlet",
+          "component": "GLAND-B",
+          "per_parent": 1
+        }
+      ]
+    },
+    {
+      "revision": "GLAND-A",
+      "components": [
+        {
+          "position": "ring",
+          "component": "SEAL",
+          "per_parent": 1
+        }
+      ]
+    },
+    {
+      "revision": "GLAND-B",
+      "components": [
+        {
+          "position": "ring",
+          "component": "SEAL",
+          "per_parent": 2
+        }
+      ]
+    },
+    {
+      "revision": "SERVICE-A",
+      "components": [
+        {
+          "position": "spares",
+          "component": "SEAL",
+          "per_parent": 2
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "item": "SEAL",
+      "count": 7,
+      "blocked": 1
+    },
+    {
+      "item": "SEAL-X",
+      "count": 2,
+      "blocked": 0
+    }
+  ],
+  "work": [
+    {
+      "number": "71",
+      "count": 2,
+      "kit_day": "2027-01-12",
+      "from": "PUMP-A",
+      "to": "PUMP-B"
+    },
+    {
+      "number": "72",
+      "count": 1,
+      "kit_day": "2027-01-13",
+      "from": "SERVICE-A",
+      "to": "SERVICE-A"
+    }
+  ],
+  "supply": [
+    {
+      "reference": "L-99",
+      "item": "SEAL",
+      "balance": 1,
+      "available": "2027-01-15"
+    }
+  ],
+  "context": {
+    "plant": "Coast",
+    "configuration": "Standard / cold water",
+    "as_of": "2027-01-11",
+    "currency": "USD",
+    "effectivity": [
+      {
+        "job": "71",
+        "revision": "PUMP-B",
+        "release": "EC-17",
+        "plant": "Coast",
+        "approved": true,
+        "start": "2027-01-01",
+        "effective_on": "2027-01-12",
+        "serial_from": "0050",
+        "serial_through": "0059",
+        "serials": [
+          "0051",
+          "0052"
+        ]
+      }
+    ],
+    "substitutes": [
+      {
+        "id": "ALT-8",
+        "job": "71",
+        "revision": "PUMP-B",
+        "slots": [
+          "outlet",
+          "ring"
+        ],
+        "part": "SEAL",
+        "alternative": "SEAL-X",
+        "replace": 1,
+        "with": 1,
+        "plant": "Coast",
+        "approved": true,
+        "start": "2027-01-01",
+        "until": "2027-02-01"
+      }
+    ],
+    "calendar": {
+      "id": "Coast-1",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "08:00",
+      "cutoff": "15:00",
+      "end": "16:00",
+      "inspection_minutes": 30,
+      "closed": [],
+      "inspection_closed": []
+    },
+    "conversions": [
+      {
+        "part": "SEAL",
+        "unit": "pair",
+        "pieces": 2
+      }
+    ],
+    "offers": [
+      {
+        "id": "Q-24",
+        "supplier": "Delta Supply",
+        "part": "SEAL",
+        "unit": "pair",
+        "minimum": 1,
+        "multiple": 1,
+        "max_packs": 2,
+        "price_minor": 1600,
+        "approved": true,
+        "plant": "Coast",
+        "start": "2027-01-10",
+        "arrival": "2027-01-12T14:30",
+        "lead_days": 1,
+        "reliability_bp": 9200
+      },
+      {
+        "id": "Q-25",
+        "supplier": "Foam Works",
+        "part": "SEAL",
+        "unit": "pair",
+        "minimum": 1,
+        "multiple": 1,
+        "max_packs": 4,
+        "price_minor": 1100,
+        "approved": true,
+        "plant": "Coast",
+        "start": "2027-01-10",
+        "arrival": "2027-01-13T15:00",
+        "lead_days": 2,
+        "reliability_bp": 9800
+      }
+    ],
+    "operations": [
+      {
+        "job": "71",
+        "resource": "Test bench",
+        "minutes": 90,
+        "due": "2027-01-12",
+        "delay_cost_minor": 5000
+      },
+      {
+        "job": "72",
+        "resource": "Test bench",
+        "minutes": 60,
+        "due": "2027-01-13",
+        "delay_cost_minor": 4000
+      }
+    ],
+    "resources": [
+      {
+        "id": "Test bench",
+        "days": {
+          "2027-01-12": 90,
+          "2027-01-13": 60,
+          "2027-01-14": 90,
+          "2027-01-15": 90
+        }
+      }
+    ]
+  }
+}

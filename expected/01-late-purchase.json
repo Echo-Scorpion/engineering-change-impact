@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "changes": [
+    {
+      "job": "41",
+      "slots": [
+        "right",
+        "fastener"
+      ],
+      "before": {
+        "part": "CLIP",
+        "qty": 4
+      },
+      "after": {
+        "part": "CLIP",
+        "qty": 6
+      }
+    }
+  ],
+  "risks": [
+    {
+      "job": "42",
+      "part": "CLIP",
+      "same_revision": true,
+      "short_before": 0,
+      "short_after": 2,
+      "unsourced_before": 0,
+      "unsourced_after": 0
+    }
+  ],
+  "late_lines": [
+    {
+      "job": "42",
+      "part": "CLIP",
+      "receipt": "PO-72/1",
+      "qty": 2,
+      "need": "2027-01-13",
+      "usable": "2027-01-15"
+    }
+  ]
+}

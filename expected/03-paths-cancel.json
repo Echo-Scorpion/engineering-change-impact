@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "changes": [
+    {
+      "job": "41",
+      "slots": [
+        "left",
+        "fastener"
+      ],
+      "before": {
+        "part": "CLIP",
+        "qty": 4
+      },
+      "after": {
+        "part": "CLIP",
+        "qty": 2
+      }
+    },
+    {
+      "job": "41",
+      "slots": [
+        "right",
+        "fastener"
+      ],
+      "before": {
+        "part": "CLIP",
+        "qty": 4
+      },
+      "after": {
+        "part": "CLIP",
+        "qty": 6
+      }
+    }
+  ],
+  "risks": [],
+  "late_lines": []
+}

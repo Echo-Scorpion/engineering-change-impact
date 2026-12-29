@@ -1,0 +1,250 @@
+{
+  "schema": "equipment.export/1",
+  "recipes": [
+    {
+      "revision": "PUMP-16",
+      "components": [
+        {
+          "position": "drive",
+          "component": "ROTOR-16",
+          "per_parent": 1
+        }
+      ]
+    },
+    {
+      "revision": "ROTOR-16",
+      "components": [
+        {
+          "position": "bearing",
+          "component": "B-16",
+          "per_parent": 1
+        }
+      ]
+    },
+    {
+      "revision": "PUMP-18",
+      "components": [
+        {
+          "position": "drive",
+          "component": "ROTOR-18",
+          "per_parent": 1
+        }
+      ]
+    },
+    {
+      "revision": "ROTOR-18",
+      "components": [
+        {
+          "position": "bearing",
+          "component": "B-18",
+          "per_parent": 1
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "item": "B-16",
+      "count": 4,
+      "blocked": 0
+    },
+    {
+      "item": "B-18",
+      "count": 1,
+      "blocked": 0
+    }
+  ],
+  "work": [
+    {
+      "number": "A01",
+      "count": 1,
+      "kit_day": "2027-01-12",
+      "from": "PUMP-16",
+      "to": "PUMP-18"
+    },
+    {
+      "number": "A02",
+      "count": 1,
+      "kit_day": "2027-01-12",
+      "from": "PUMP-16",
+      "to": "PUMP-18"
+    },
+    {
+      "number": "A03",
+      "count": 2,
+      "kit_day": "2027-01-13",
+      "from": "PUMP-16",
+      "to": "PUMP-18"
+    }
+  ],
+  "supply": [
+    {
+      "reference": "L-18",
+      "item": "B-18",
+      "balance": 1,
+      "available": "2027-01-15"
+    }
+  ],
+  "context": {
+    "plant": "Coast",
+    "configuration": "Standard / cold water",
+    "as_of": "2027-01-11",
+    "currency": "USD",
+    "effectivity": [
+      {
+        "job": "A01",
+        "revision": "PUMP-18",
+        "release": "EC-17",
+        "plant": "Coast",
+        "approved": true,
+        "start": "2027-01-01",
+        "effective_on": "2027-01-12",
+        "serial_from": "0099",
+        "serial_through": "0110",
+        "serials": [
+          "0098"
+        ]
+      },
+      {
+        "job": "A02",
+        "revision": "PUMP-18",
+        "release": "EC-17",
+        "plant": "Coast",
+        "approved": true,
+        "start": "2027-01-01",
+        "effective_on": "2027-01-12",
+        "serial_from": "0099",
+        "serial_through": "0110",
+        "serials": [
+          "0099"
+        ]
+      },
+      {
+        "job": "A03",
+        "revision": "PUMP-18",
+        "release": "EC-17",
+        "plant": "Coast",
+        "approved": true,
+        "start": "2027-01-01",
+        "effective_on": "2027-01-13",
+        "serial_from": "0099",
+        "serial_through": "0110",
+        "serials": [
+          "0100",
+          "0101"
+        ]
+      }
+    ],
+    "substitutes": [
+      {
+        "id": "ALT-8",
+        "job": "A02",
+        "revision": "PUMP-18",
+        "slots": [
+          "drive",
+          "bearing"
+        ],
+        "part": "B-18",
+        "alternative": "B-16",
+        "replace": 1,
+        "with": 1,
+        "plant": "Coast",
+        "approved": true,
+        "start": "2027-01-01",
+        "until": "2027-02-01",
+        "cost_minor": 200
+      }
+    ],
+    "calendar": {
+      "id": "Coast-1",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "08:00",
+      "cutoff": "15:00",
+      "end": "16:00",
+      "inspection_minutes": 30,
+      "closed": [],
+      "inspection_closed": []
+    },
+    "conversions": [
+      {
+        "part": "B-18",
+        "unit": "each",
+        "pieces": 1
+      }
+    ],
+    "offers": [
+      {
+        "id": "Q-24",
+        "supplier": "Delta Supply",
+        "part": "B-18",
+        "unit": "each",
+        "minimum": 1,
+        "multiple": 1,
+        "max_packs": 2,
+        "price_minor": 1600,
+        "approved": true,
+        "plant": "Coast",
+        "start": "2027-01-10",
+        "arrival": "2027-01-12T14:30",
+        "lead_days": 1,
+        "reliability_bp": 9200
+      },
+      {
+        "id": "Q-25",
+        "supplier": "Foam Works",
+        "part": "B-18",
+        "unit": "each",
+        "minimum": 1,
+        "multiple": 1,
+        "max_packs": 4,
+        "price_minor": 1100,
+        "approved": true,
+        "plant": "Coast",
+        "start": "2027-01-10",
+        "arrival": "2027-01-13T15:00",
+        "lead_days": 2,
+        "reliability_bp": 9800
+      }
+    ],
+    "operations": [
+      {
+        "job": "A01",
+        "resource": "Test bench",
+        "minutes": 60,
+        "due": "2027-01-12",
+        "delay_cost_minor": 4000
+      },
+      {
+        "job": "A02",
+        "resource": "Test bench",
+        "minutes": 60,
+        "due": "2027-01-12",
+        "delay_cost_minor": 4000
+      },
+      {
+        "job": "A03",
+        "resource": "Test bench",
+        "minutes": 120,
+        "due": "2027-01-13",
+        "delay_cost_minor": 4000
+      }
+    ],
+    "resources": [
+      {
+        "id": "Test bench",
+        "days": {
+          "2027-01-12": 120,
+          "2027-01-13": 120,
+          "2027-01-14": 120,
+          "2027-01-15": 120
+        }
+      }
+    ]
+  }
+}

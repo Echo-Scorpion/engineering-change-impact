@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "changes": [
+    {
+      "job": "0041",
+      "slots": [
+        "right",
+        "fastener"
+      ],
+      "before": {
+        "part": "0007,CLIP",
+        "qty": 4
+      },
+      "after": {
+        "part": "0007,CLIP",
+        "qty": 6
+      }
+    }
+  ],
+  "risks": [
+    {
+      "job": "0042",
+      "part": "0007,CLIP",
+      "same_revision": true,
+      "short_before": 0,
+      "short_after": 2,
+      "unsourced_before": 0,
+      "unsourced_after": 2
+    }
+  ],
+  "late_lines": []
+}

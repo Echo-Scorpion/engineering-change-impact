@@ -1,0 +1,13 @@
+{
+  "name": "engineering-change-impact",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Optional browser checks for the Engineering Change Impact Analyzer",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

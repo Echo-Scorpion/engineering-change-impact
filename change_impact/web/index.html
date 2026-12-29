@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Change review</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/report.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="app">
+<a href="#detail" class="skip">Skip to selected requirement</a>
+<header class="mast">
+  <div class="wrap head">
+    <div class="brand"><img src="/mark.svg" alt="" width="38" height="38">Change review</div>
+    <span class="access"><span class="dot"></span>Local · Read only</span>
+    <div class="tools">
+      <button data-act="open" id="openSource" class="quiet" type="button"><span data-icon="folder"></span>Open files</button>
+      <button data-act="export" id="export" class="outline" type="button" disabled><span data-icon="download"></span>Export</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="subhead" id="subhead" hidden>
+    <div id="source" class="source"></div>
+    <nav aria-label="Review perspective" id="roles">
+      <button type="button" data-role="buyer" aria-pressed="true">Buyer</button>
+      <button type="button" data-role="planner" aria-pressed="false">Planner</button>
+      <button type="button" data-role="engineer" aria-pressed="false">Engineering</button>
+    </nav>
+  </div>
+  <div id="status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="alert" role="alert"></div>
+  <div id="waiting" class="waiting" role="status">Reading the local source…</div>
+  <div id="checkingSource" class="checking" role="status" hidden>Checking the watched source…</div>
+  <div class="workspace" id="workspace" hidden>
+    <aside id="queue" aria-label="Job requirements">
+      <div class="line"><h2>Requirements</h2><span class="mono" id="total"></span></div>
+      <label class="search"><span data-icon="search"></span>
+        <input type="search" id="filter" aria-label="Find job or part" placeholder="Find job or part" autocomplete="off">
+      </label>
+      <div id="filters" class="filters" aria-label="Filter requirements">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="short" aria-pressed="false">Short</button>
+        <button type="button" data-filter="restored" aria-pressed="false">Restored</button>
+      </div>
+      <div id="jobs" role="group" aria-label="Select a job and part"></div>
+      <div id="counts"></div>
+    </aside>
+    <main id="detail" tabindex="-1">
+      <button data-act="back" class="quiet back" type="button"><span data-icon="left"></span>All requirements</button>
+      <div id="scenario"></div>
+      <div id="review"></div>
+    </main>
+  </div>
+</div>
+<footer class="wrap foot"><span>Engineering change impact</span><span>Planning evidence only · No order changes</span></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="dialoghead"><h2 id="dialogTitle"></h2><button type="button" data-act="close" class="icon-only" aria-label="Close"><span data-icon="close"></span></button></div>
+  <p id="checkingDialog" class="checking" role="status" hidden>Checking the watched source…</p>
+  <div id="formError" role="alert"></div>
+  <div id="dialogBody"></div>
+</dialog>
+<noscript>Enable JavaScript to preview actions, or use the command line with --report.</noscript>
+</div>
+<div id="paper"></div>
+</body>
+</html>

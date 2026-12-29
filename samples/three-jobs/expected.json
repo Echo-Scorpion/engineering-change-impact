@@ -1,0 +1,7 @@
+{
+  "note": "The two delayed units brought forward on L2 are absorbed by 42. They still arrive after 42's need. Move both lines to restore both jobs.",
+  "before": [8, 4, 0],
+  "proposed": [10, 2, 0],
+  "move_l2_to_thursday": [10, 2, 0],
+  "move_l1_to_wednesday_also": [10, 4, 2]
+}

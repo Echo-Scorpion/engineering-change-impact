@@ -1,0 +1,20 @@
+{
+  "stock": {
+    "CLIP": {"on_hand": 14, "held": 2}
+  },
+  "assemblies": {
+    "CART-A": {"left": ["RAIL-A", 1], "right": ["RAIL-A", 1]},
+    "CART-B": {"left": ["RAIL-A", 1], "right": ["RAIL-B", 1]},
+    "CART-C": {"left": ["RAIL-C", 1], "right": ["RAIL-B", 1]},
+    "RAIL-A": {"fastener": ["CLIP", 2]},
+    "RAIL-B": {"fastener": ["CLIP", 3]},
+    "RAIL-C": {"fastener": ["CLIP", 1]}
+  },
+  "jobs": [
+    {"id": "41", "need": "2027-01-12", "qty": 2, "before": "CART-A", "after": "CART-B"},
+    {"id": "42", "need": "2027-01-13", "qty": 1, "before": "CART-A", "after": "CART-A"}
+  ],
+  "receipts": [
+    {"id": "PO-72/1", "part": "CLIP", "qty": 2, "usable": "2027-01-15"}
+  ]
+}

@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.repository.visibility == 'public'
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13.18", "3.14.11"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check CSV contracts, unit tests and isolated package rebuild
+        run: python -B tools/check.py
+      - name: Build the offline kit and verify checksums
+        run: |
+          python -B tools/package.py dist
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+      - name: Compare the README example with the packaged result
+        run: |
+          python app.py examples/01-late-purchase > source.json
+          python -I -S dist/change-impact.pyz examples/01-late-purchase > packaged.json
+          cmp source.json packaged.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from verify import compare
+
+          output = Path("source.json").read_text(encoding="utf-8")
+          compare(json.loads(Path("expected/01-late-purchase.json").read_bytes()), json.loads(output))
+          readme = Path("README.md").read_text(encoding="utf-8")
+          if "```json\n" + output + "```" not in readme:
+              raise SystemExit("README example output does not match the CLI")
+          print(output, end="")
+          PY
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: matrix.python == '3.14.11'
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+      - name: Exercise the packaged UI in headless Chromium
+        if: matrix.python == '3.14.11'
+        env:
+          REVIEW_APP: dist/change-impact.pyz
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright/cli.js install --with-deps chromium
+          npm test
